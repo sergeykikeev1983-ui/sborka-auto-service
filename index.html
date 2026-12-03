@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="СБОРКА — автосервис точной механики. Ремонт двигателя, ходовой, электрики, топливной системы и охлаждения. Замена масел и фильтров.">
+  <meta name="theme-color" content="#111412">
+  <title>СБОРКА — автосервис точной механики</title>
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/fonts/unbounded-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/onest-regular.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="preload" href="assets/models/ferrari.glb" as="fetch" type="model/gltf-binary" crossorigin>
+  <link rel="stylesheet" href="styles.css?v=1">
+  <script type="importmap">
+    {"imports":{"three":"./assets/vendor/three/three.module.js","three/addons/":"./assets/vendor/three/addons/"}}
+  </script>
+  <script src="assets/vendor/gsap.min.js" defer></script>
+  <script src="assets/vendor/ScrollTrigger.min.js" defer></script>
+  <script src="assets/vendor/lucide.min.js" defer></script>
+  <script type="module" src="script.js?v=1"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Перейти к содержанию</a>
+  <div class="page-grain" aria-hidden="true"></div>
+  <div class="scroll-progress" id="scroll-progress" aria-hidden="true"></div>
+
+  <header class="site-header" id="site-header">
+    <a class="brand" href="#top">
+      <span class="brand-symbol" aria-hidden="true"><span></span><span></span><span></span></span>
+      <span class="brand-word">СБОРКА<small>точная механика</small></span>
+    </a>
+    <nav class="desktop-nav" aria-label="Основная навигация">
+      <a href="#services">Системы</a>
+      <a href="#process">Как работаем</a>
+      <a href="#contacts">Контакты</a>
+    </nav>
+    <div class="header-actions">
+      <a class="header-phone" href="tel:+74951200707">+7 (495) 120-07-07</a>
+      <a class="header-book" href="#booking">Записаться <i data-lucide="arrow-up-right" aria-hidden="true"></i></a>
+      <button class="icon-button menu-open" type="button" aria-label="Открыть меню" aria-controls="mobile-menu"><i data-lucide="menu" aria-hidden="true"></i></button>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="experience" id="experience" aria-label="Интерактивный разбор автомобиля">
+      <div class="experience-sticky">
+        <div class="scene-shell" id="scene-shell">
+          <canvas id="scene-canvas" tabindex="0" aria-label="3D-автомобиль. Вращайте мышью или стрелками на клавиатуре."></canvas>
+          <div class="scene-loading" id="scene-loading" role="status" aria-live="polite">
+            <div class="loader-rotor" aria-hidden="true"><span></span><span></span><span></span></div>
+            <span class="loader-label">Подготавливаем стенд</span>
+            <span class="loader-value" id="loader-value">00%</span>
+            <span class="loader-track"><span id="loader-bar"></span></span>
+          </div>
+          <div class="scene-fallback" id="scene-fallback" hidden>
+            <i data-lucide="scan-line" aria-hidden="true"></i>
+            <p>3D-стенд недоступен на этом устройстве.<br>Все услуги и запись работают без него.</p>
+          </div>
+          <div class="scene-shade" aria-hidden="true"></div>
+          <div class="scene-reticle" aria-hidden="true"><span></span><span></span></div>
+          <div class="scene-topline">
+            <span class="live-indicator"><span aria-hidden="true"></span><span id="scene-state">3D / СБОРКА</span></span>
+            <span class="scene-spec">DIGITAL TWIN · 01</span>
+          </div>
+          <div class="scene-controls" aria-label="Управление 3D-сценой">
+            <button class="scene-control" type="button" data-scene-action="assemble" aria-label="Собрать автомобиль"><i data-lucide="box" aria-hidden="true"></i><span>Собрать</span></button>
+            <button class="scene-control" type="button" data-scene-action="explode" aria-label="Разобрать автомобиль"><i data-lucide="layers-3" aria-hidden="true"></i><span>Разобрать</span></button>
+            <button class="scene-control icon-only" type="button" data-light-mode aria-label="Переключить освещение" aria-pressed="false"><i data-lucide="sun" aria-hidden="true"></i></button>
+          </div>
+          <div class="scene-meter" aria-hidden="true"><span>EXPLODED</span><span class="meter-track"><span id="explode-meter-fill"></span></span><strong id="explode-meter-value">000</strong></div>
+          <div class="drag-hint" id="drag-hint" aria-hidden="true"><i data-lucide="move-horizontal"></i><span>Задержите и вращайте</span></div>
+        </div>
+        <nav class="system-nav" id="service-nav" aria-label="Системы автомобиля"></nav>
+      </div>
+
+      <div class="experience-scroll">
+        <section class="scene-step hero-step" id="top" data-scene-step="hero" aria-labelledby="hero-title">
+          <div class="hero-content">
+            <p class="hero-kicker"><span>Автосервис</span> Москва · 09:00–21:00</p>
+            <h1 id="hero-title">Разбираемся<br><span>в деталях</span></h1>
+            <div class="hero-bottom">
+              <p>От первого стука до последней настройки. Показываем причину, согласовываем смету и возвращаем автомобиль, которому доверяете.</p>
+              <div class="hero-actions">
+                <a class="button button-acid" href="#booking"><span>Записаться на диагностику</span><i data-lucide="arrow-up-right" aria-hidden="true"></i></a>
+                <a class="round-link" href="#services" aria-label="Посмотреть системы"><i data-lucide="arrow-down" aria-hidden="true"></i></a>
+              </div>
+            </div>
+          </div>
+          <div class="hero-side-note" aria-hidden="true">PRECISION / NOT GUESSWORK</div>
+          <div class="hero-scroll" aria-hidden="true"><span>Листайте — автомобиль разберётся</span><span class="scroll-line"></span></div>
+        </section>
+
+        <div id="services" class="services-anchor" aria-hidden="true"></div>
+        <div id="service-steps"></div>
+
+        <section class="scene-step assembly-step" data-scene-step="assembly" aria-labelledby="assembly-title">
+          <div class="assembly-content">
+            <p class="technical-label">Финальный контроль</p>
+            <h2 id="assembly-title">Снова собран.<br>Снова настроен.</h2>
+            <p>Проверяем автомобиль после ремонта: герметичность, ошибки, вибрации и поведение на дороге.</p>
+            <a class="text-link" href="#process">Показать весь процесс <i data-lucide="arrow-down-right" aria-hidden="true"></i></a>
+          </div>
+        </section>
+      </div>
+    </section>
+
+    <section class="process" id="process" aria-labelledby="process-title">
+      <div class="process-blueprint" aria-hidden="true"><span></span><span></span><span></span></div>
+      <div class="container process-heading" data-reveal>
+        <p class="technical-label dark">Метод вместо догадок</p>
+        <h2 id="process-title">Сначала находим причину.<br><span>Потом меняем детали.</span></h2>
+        <p>Вы контролируете стоимость и объём работ на каждом этапе. Без внезапных позиций в счёте и ремонта «на всякий случай».</p>
+      </div>
+      <ol class="container process-list">
+        <li data-reveal><span class="process-number">01</span><div><h3>Слушаем и проверяем</h3><p>Фиксируем симптомы, проводим диагностику и показываем неисправность — на автомобиле, фото или видео.</p></div><span class="process-tag">Диагностика</span></li>
+        <li data-reveal><span class="process-number">02</span><div><h3>Считаем до начала</h3><p>Отдельно указываем запчасти и работу. Если находим дополнительную проблему, сначала звоним и согласовываем.</p></div><span class="process-tag">Смета</span></li>
+        <li data-reveal><span class="process-number">03</span><div><h3>Ремонтируем точно</h3><p>Используем регламенты, моментные затяжки и подходящие по допуску жидкости. Старые детали отдаём по запросу.</p></div><span class="process-tag">Ремонт</span></li>
+        <li data-reveal><span class="process-number">04</span><div><h3>Проверяем результат</h3><p>Повторная диагностика и контрольная поездка. На выполненные работы действует гарантия до 12 месяцев.</p></div><span class="process-tag">Контроль</span></li>
+      </ol>
+    </section>
+
+    <section class="manifesto" aria-labelledby="manifesto-title">
+      <div class="manifesto-orbit" aria-hidden="true"><span></span><span></span><span></span></div>
+      <div class="container manifesto-grid">
+        <div data-reveal>
+          <p class="technical-label">Правила СБОРКИ</p>
+          <h2 id="manifesto-title">Никакого ремонта<br>в <span>темноте.</span></h2>
+        </div>
+        <div class="manifesto-points">
+          <article data-reveal><i data-lucide="scan-search" aria-hidden="true"></i><h3>Видите то же, что и мастер</h3><p>Фото и видео из цеха, понятное объяснение неисправности и список работ без сокращений.</p></article>
+          <article data-reveal><i data-lucide="receipt-text" aria-hidden="true"></i><h3>Смета остаётся сметой</h3><p>Стоимость меняется только после нового согласования. Работы не добавляются задним числом.</p></article>
+          <article data-reveal><i data-lucide="badge-check" aria-hidden="true"></i><h3>Отвечаем за результат</h3><p>Заказ-наряд, отметки о выполненных работах и гарантия до 12 месяцев или 20 000 км.</p></article>
+        </div>
+      </div>
+      <div class="technical-marquee" aria-hidden="true"><div>ДИАГНОСТИКА <span>◆</span> ПРОЗРАЧНАЯ СМЕТА <span>◆</span> ТОЧНЫЙ РЕМОНТ <span>◆</span> КОНТРОЛЬ <span>◆</span> ДИАГНОСТИКА <span>◆</span> ПРОЗРАЧНАЯ СМЕТА <span>◆</span></div></div>
+    </section>
+
+    <section class="booking" id="booking" aria-labelledby="booking-title">
+      <div class="container booking-grid">
+        <div class="booking-copy" data-reveal>
+          <p class="technical-label">Запись в сервис</p>
+          <h2 id="booking-title">Начнём с вашей <span>задачи.</span></h2>
+          <p>Опишите симптомы — администратор уточнит детали и подберёт время. Предварительная стоимость подтверждается после диагностики.</p>
+          <address class="contact-list" id="contacts">
+            <a href="tel:+74951200707"><i data-lucide="phone" aria-hidden="true"></i><span>+7 (495) 120-07-07<small>Ежедневно, 09:00–21:00</small></span></a>
+            <a href="https://yandex.ru/maps/?text=Москва%2C%20Складочная%201" target="_blank" rel="noreferrer"><i data-lucide="map-pin" aria-hidden="true"></i><span>Москва, Складочная, 1<small>Откроется в Яндекс Картах</small></span><i data-lucide="arrow-up-right" aria-hidden="true"></i></a>
+          </address>
+          <p class="demo-note">Демонстрационный проект: адрес, телефон и цены являются примерами.</p>
+        </div>
+
+        <div class="booking-terminal" data-reveal>
+          <div class="terminal-top"><span>REQUEST / NEW</span><span class="terminal-status"><span aria-hidden="true"></span> ONLINE</span></div>
+          <form id="booking-form" novalidate>
+            <div id="form-content">
+              <ol class="form-progress" aria-label="Этапы записи"><li class="is-active" data-progress="1"><span>01</span> Услуга</li><li data-progress="2"><span>02</span> Автомобиль</li><li data-progress="3"><span>03</span> Контакты</li></ol>
+              <fieldset class="form-step" data-form-step="1" aria-describedby="service-error">
+                <legend>Что нужно вашему автомобилю?</legend>
+                <p class="field-help">Выберите одну услугу. Если не уверены — отметьте диагностику в комментарии на следующем шаге.</p>
+                <div class="booking-services" id="booking-services"></div>
+                <span class="field-error" id="service-error" aria-live="polite"></span>
+              </fieldset>
+              <fieldset class="form-step" data-form-step="2" hidden>
+                <legend>Расскажите об автомобиле</legend>
+                <div class="field-row">
+                  <div class="field"><label for="car-brand">Марка и модель</label><input id="car-brand" name="carBrand" type="text" autocomplete="off" placeholder="Например, Kia Rio" aria-describedby="car-brand-error"><span class="field-error" id="car-brand-error"></span></div>
+                  <div class="field"><label for="car-year">Год выпуска <span>необязательно</span></label><input id="car-year" name="carYear" type="number" inputmode="numeric" min="1950" max="2027" placeholder="2020" aria-describedby="car-year-error"><span class="field-error" id="car-year-error"></span></div>
+                </div>
+                <div class="field"><label for="visit-date">Желаемая дата</label><input id="visit-date" name="visitDate" type="date" aria-describedby="visit-date-error"><span class="field-error" id="visit-date-error"></span></div>
+                <div class="field"><label for="symptoms">Что беспокоит? <span>необязательно</span></label><textarea id="symptoms" name="symptoms" rows="3" placeholder="Стук на неровностях, горит Check Engine…"></textarea></div>
+              </fieldset>
+              <fieldset class="form-step" data-form-step="3" hidden>
+                <legend>Как с вами связаться?</legend>
+                <div class="field"><label for="name">Ваше имя</label><input id="name" name="name" type="text" autocomplete="name" placeholder="Как к вам обращаться?" aria-describedby="name-error"><span class="field-error" id="name-error"></span></div>
+                <div class="field"><label for="phone">Телефон</label><input id="phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" placeholder="+7 999 000-00-00" aria-describedby="phone-error"><span class="field-error" id="phone-error"></span></div>
+                <label class="consent"><input type="checkbox" id="consent" aria-describedby="consent-error"><span class="custom-checkbox"><i data-lucide="check" aria-hidden="true"></i></span><span>Согласен на обработку данных по <button type="button" data-policy>правилам конфиденциальности</button></span></label>
+                <span class="field-error consent-error" id="consent-error"></span>
+              </fieldset>
+              <div class="form-actions"><button class="button button-ghost" id="form-back" type="button" hidden><i data-lucide="arrow-left" aria-hidden="true"></i><span>Назад</span></button><button class="button button-acid" id="form-next" type="button"><span>Продолжить</span><i data-lucide="arrow-right" aria-hidden="true"></i></button><button class="button button-acid" id="form-submit" type="submit" hidden><span>Сформировать заявку</span><i data-lucide="arrow-up-right" aria-hidden="true"></i></button></div>
+              <p class="form-footnote"><i data-lucide="lock-keyhole" aria-hidden="true"></i>Данные не отправляются на сервер в демонстрационной версии.</p>
+            </div>
+            <div class="form-success" id="form-success" hidden>
+              <div class="success-mark"><i data-lucide="check" aria-hidden="true"></i></div>
+              <p class="technical-label">Заявка сформирована</p>
+              <h3 tabindex="-1">Проверьте детали.</h3>
+              <p>Скопируйте заявку и отправьте администратору удобным способом или позвоните в сервис. В демо-режиме данные никуда не отправлены.</p>
+              <pre id="request-summary"></pre>
+              <div class="success-actions"><button class="button button-acid" type="button" id="copy-request"><span>Скопировать заявку</span><i data-lucide="copy" aria-hidden="true"></i></button><a class="button button-ghost" href="tel:+74951200707">Позвонить</a></div>
+              <button class="text-link" type="button" id="form-reset">Создать новую заявку <i data-lucide="rotate-ccw" aria-hidden="true"></i></button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-main">
+      <a class="brand footer-brand" href="#top"><span class="brand-symbol" aria-hidden="true"><span></span><span></span><span></span></span><span class="brand-word">СБОРКА<small>точная механика</small></span></a>
+      <p>Ремонтируем смысл.<br>Не только детали.</p>
+      <nav aria-label="Навигация в подвале"><a href="#services">Услуги</a><a href="#process">Процесс</a><a href="#booking">Запись</a></nav>
+      <a class="round-link footer-up" href="#top" aria-label="Наверх"><i data-lucide="arrow-up" aria-hidden="true"></i></a>
+    </div>
+    <div class="container footer-bottom"><span>© <span id="current-year">2026</span> СБОРКА · Демонстрационный проект</span><div><a href="assets/models/ATTRIBUTION.txt" target="_blank">3D-модель / атрибуция</a><button type="button" data-policy>Конфиденциальность</button></div><span>DESIGNED TO BE TAKEN APART</span></div>
+  </footer>
+
+  <dialog class="mobile-menu" id="mobile-menu" aria-label="Меню">
+    <div class="mobile-menu-top"><span class="brand-word">СБОРКА<small>точная механика</small></span><button class="icon-button" type="button" data-close-dialog aria-label="Закрыть меню"><i data-lucide="x" aria-hidden="true"></i></button></div>
+    <nav aria-label="Мобильная навигация"><a href="#services"><span>Системы</span><i data-lucide="arrow-up-right" aria-hidden="true"></i></a><a href="#process"><span>Как работаем</span><i data-lucide="arrow-up-right" aria-hidden="true"></i></a><a href="#booking"><span>Записаться</span><i data-lucide="arrow-up-right" aria-hidden="true"></i></a><a href="#contacts"><span>Контакты</span><i data-lucide="arrow-up-right" aria-hidden="true"></i></a></nav>
+    <div class="mobile-menu-bottom"><p>Москва · ежедневно<br>09:00–21:00</p><a href="tel:+74951200707">+7 (495) 120-07-07</a></div>
+  </dialog>
+
+  <dialog class="policy-modal" id="policy-modal" aria-labelledby="policy-title">
+    <button class="icon-button dialog-close" type="button" data-close-dialog aria-label="Закрыть правила"><i data-lucide="x" aria-hidden="true"></i></button>
+    <p class="technical-label">Документы</p><h2 id="policy-title">Конфиденциальность</h2>
+    <p>Это демонстрационный сайт. Введённые в форму данные не отправляются на сервер, не сохраняются в локальном хранилище и не передаются третьим лицам. Итоговая заявка существует только на текущей странице до её обновления.</p>
+    <button class="button button-acid" type="button" data-close-dialog>Понятно</button>
+  </dialog>
+  <div class="toast" id="toast" role="status" aria-live="polite" aria-atomic="true"></div>
+</body>
+</html>

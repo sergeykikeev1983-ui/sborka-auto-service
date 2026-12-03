@@ -1,0 +1,11 @@
+Ferrari 458 Italia 3D model
+Author: vicent091036 (Sketchfab)
+Original model: https://sketchfab.com/models/57bf6cc56931426e87494f554df1dab6
+Source asset: https://threejs.org/examples/models/gltf/ferrari.glb
+Ambient occlusion texture: https://threejs.org/examples/models/gltf/ferrari_ao.png
+License: Creative Commons Attribution 4.0 International (CC BY 4.0)
+License text: https://creativecommons.org/licenses/by/4.0/
+
+Changes for this project: custom graphite body and mechanical materials, scene lighting, procedural mechanical systems, exploded-view transforms and interactive camera behavior. The underlying car model geometry is otherwise unchanged.
+
+The Ferrari name and vehicle design remain the property of their respective owners. This is an independent demonstration project, not an official Ferrari website.
