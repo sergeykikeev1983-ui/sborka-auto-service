@@ -135,6 +135,9 @@ function playIntro() {
     .from('.hero-bottom', { y: 24, autoAlpha: 0, duration: 0.75 }, 0.48)
     .from('.system-nav', { y: 18, autoAlpha: 0, duration: 0.65 }, 0.62)
     .from('.scene-controls, .scene-meter, .drag-hint', { autoAlpha: 0, duration: 0.55, stagger: 0.06 }, 0.72);
+  window.setTimeout(() => {
+    window.gsap.set('.hero-kicker, .hero-step h1, .hero-bottom, .system-nav, .scene-controls, .scene-meter, .drag-hint', { clearProps: 'opacity,visibility,transform' });
+  }, 2200);
 }
 
 function syncServiceFromScroll() {
