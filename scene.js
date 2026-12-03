@@ -196,7 +196,8 @@ export function createAutoScene(canvas, callbacks = {}) {
     controls.enabled = canUseOrbit();
     canvas.style.touchAction = canUseOrbit() ? 'none' : 'pan-y pinch-zoom';
     if (mobile) {
-      camera.position.set(8.0, 3.4, -9.3);
+      const tallZoom = Math.max(1, 0.46 / Math.max(camera.aspect, 0.3));
+      camera.position.set(8.0 * tallZoom, 3.4 * tallZoom, -9.3 * tallZoom);
       controls.target.set(0, 0.45, 0);
       stage.position.x = 0;
     } else if (compactQuery.matches) {

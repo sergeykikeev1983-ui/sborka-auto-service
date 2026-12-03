@@ -48,7 +48,7 @@ function handleSceneError(error) {
 
 async function initScene() {
   try {
-    const { createAutoScene } = await import('./scene.js');
+    const { createAutoScene } = await import('./scene.js?v=2');
     if (typeof createAutoScene !== 'function') throw new Error('Scene API is unavailable');
     scene = createAutoScene($('#scene-canvas'), {
       onProgress(progress) {
